@@ -34,7 +34,7 @@ INDEX_FILE = BASE_DIR / "index.html"
 ROBOTS_FILE = BASE_DIR / "robots.txt"
 SITEMAP_FILE = BASE_DIR / "sitemap.xml"
 
-ASSET_VERSION = "26"
+ASSET_VERSION = "27"
 WEBP_QUALITY = 82
 
 PROJECTS_DATA = [
@@ -52,8 +52,8 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_7_ejere_arertu.jpg",
         "chainage": "STA 0+000 - STA 27+000",
         "structures": "26 Slab/Pipe Culverts, 3 Box Culverts, 950m Retaining Walls",
-        "desc": "Our largest continuous alignment: 27.0 kilometers of all-weather classified road engineered through complex catchment basins, featuring heavy rock cut benching and comprehensive community link ramps.",
-        "badge": "FLAGSHIP CORRIDOR",
+        "desc": "27.0 km all-weather gravel corridor engineered across seasonal catchment basins, with rock-cut benching, 26 slab/pipe culverts, and community access ramps.",
+        "badge": "DC-2 HIGHWAY",
         "pill": "27.0 KM ALIGNMENT"
     },
     {
@@ -88,7 +88,7 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_1_ginchi_danisa.jpg",
         "chainage": "STA 0+000 - STA 15+500",
         "structures": "14 Slab Culverts, 2 Box Culverts, 1,200m Stone Retaining Walls",
-        "desc": "15.5 km mountainous highway corridor featuring 1,200m mortared stone masonry retaining structures and heavy hydraulic box culverts engineered for intensive seasonal runoff.",
+        "desc": "15.5 km mountainous highway corridor featuring 1,200m of mortared stone masonry retaining walls and reinforced concrete box culverts sized for seasonal highland runoff.",
         "badge": "HIGHWAY",
         "pill": "15.5 KM"
     },
@@ -124,7 +124,7 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_2_asgori_kotoba.jpg",
         "chainage": "STA 0+000 - STA 22+500 (Dual Contract Lots)",
         "structures": "18 Pipe Culverts, 4 Box Culverts, 800m Hillside Retaining Walls",
-        "desc": "Major agrarian connector featuring 18 pipe culverts, 4 multi-barrel box culverts, and heavy hillside cut benching.",
+        "desc": "Dual-lot rural connector incorporating 18 pipe culverts, 4 multi-barrel box culverts, and 800m of hillside cut benching.",
         "badge": "DUAL LOT",
         "pill": "22.5 KM"
     },
@@ -142,7 +142,7 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_8_ejere_kake.jpg",
         "chainage": "STA 0+000 - STA 21+500",
         "structures": "19 Slab/Pipe Culverts, 2 Major Box Culverts, Mountain Cuts",
-        "desc": "Mountainous rural highway connecting agricultural trade centers across West Shewa with comprehensive drainage catchment engineering.",
+        "desc": "21.5 km mountainous corridor linking West Shewa agricultural centers with 19 cross-drainage culverts and 2 RC box culverts.",
         "badge": "HIGHWAY",
         "pill": "21.5 KM"
     },
@@ -178,7 +178,7 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_3_asgori_link.jpg",
         "chainage": "STA 0+000 - STA 8+500",
         "structures": "8 Slab Culverts, Ditch Linings, Slope Stabilizations",
-        "desc": "Feeder corridor integrating local communities into the main transport artery, engineered to withstand intense seasonal rains.",
+        "desc": "8.5 km feeder road linking rural settlements to the main corridor, with 8 slab culverts, lined ditches, and slope stabilization.",
         "badge": "FEEDER",
         "pill": "8.5 KM"
     },
@@ -214,7 +214,7 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_5_asgori_roge.jpg",
         "chainage": "STA 0+000 - STA 6+200",
         "structures": "6 Pipe Culverts, Selected Granular Fill",
-        "desc": "Vital regional agricultural connector built to ERA DC-2 standards with optimized longitudinal slopes and cross-fall campering.",
+        "desc": "6.2 km ERA DC-2 feeder road engineered with balanced longitudinal gradients, 4% cross-fall cambering, and 6 pipe culverts.",
         "badge": "FEEDER",
         "pill": "6.2 KM"
     },
@@ -250,7 +250,7 @@ PROJECTS_DATA = [
         "img": "assets/projects/proj_12_holota_kake.jpg",
         "chainage": "STA 0+000 - STA 9+600",
         "structures": "9 Pipe/Slab Culverts, Retaining Masonry at River Approaches",
-        "desc": "Scenic and technically rigorous route providing all-weather access across the Berga River catchment area.",
+        "desc": "9.6 km all-weather corridor across the Berga River catchment, with 9 culverts and mortared masonry river-approach protection.",
         "badge": "CORRIDOR",
         "pill": "9.6 KM"
     }
@@ -303,7 +303,7 @@ GALLERY_DATA = [
         "phase": "PHASE 6 · SURFACING",
         "img": "assets/gallery/plate_05_road_alignment.jpg",
         "category": "surfacing",
-        "desc": "Completed all-weather DC-2 gravel carriageway with 4% cross-fall camber smoothly winding through rural Oromia."
+        "desc": "Completed all-weather DC-2 gravel carriageway with 4% cross-fall camber across rural Oromiya."
     },
     {
         "plate": "PLATE 07",
@@ -2351,9 +2351,9 @@ document.addEventListener('DOMContentLoaded', function() {
       } else {
         projectsToggleBtn.style.display = 'inline-flex';
         if (projectsExpanded) {
-          projectsToggleBtn.innerHTML = '<span>Showing All ' + matchingCards.length + ' Projects &middot; Show Less</span><span>&uarr;</span>';
+          projectsToggleBtn.innerHTML = '<span>Showing All ' + matchingCards.length + ' Projects &middot; Show Fewer</span><span>&uarr;</span>';
         } else {
-          projectsToggleBtn.innerHTML = '<span>Showing 5 of ' + matchingCards.length + ' Projects &middot; Open Complete Technical Ledger</span><span>&darr;</span>';
+          projectsToggleBtn.innerHTML = '<span>Showing 5 of ' + matchingCards.length + ' Projects &middot; Show All Projects</span><span>&darr;</span>';
         }
       }
     }
@@ -2393,9 +2393,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
       if (galleryExpanded) {
-        galleryToggleBtn.innerHTML = '<span>Showing All 12 Lifecycle Plates &middot; Show Less</span><span>&uarr;</span>';
+        galleryToggleBtn.innerHTML = '<span>Showing All 12 Field Plates &middot; Show Fewer</span><span>&uarr;</span>';
       } else {
-        galleryToggleBtn.innerHTML = '<span>Showing 4 Initial Lifecycle Plates &middot; Open Complete Photographic Archive (12 Plates)</span><span>&darr;</span>';
+        galleryToggleBtn.innerHTML = '<span>Showing 4 of 12 Field Plates &middot; Show All 12 Plates</span><span>&darr;</span>';
       }
     });
   }
@@ -2555,7 +2555,7 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHtml;
         if (formAlert) {
-          formAlert.textContent = '✓ Thank you! Your RFP inquiry has been transmitted to our engineering directorate. A senior engineer will review your scope and reply within 24–48 hours.';
+          formAlert.textContent = '✓ Thank you. Your RFP inquiry has been sent to our engineering office; a senior engineer will reply within 24–48 hours.';
           formAlert.className = 'form-status-alert success';
         }
         rfpForm.reset();
@@ -3062,7 +3062,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <span class="highlight">Road Corridors &amp; River Bridges</span>
           </h1>
           <p class="hero-desc">
-            Delivering precision geometric design, hydrological catchment modeling, and resident construction supervision across over 145.8 km of classified road infrastructure since 2011.
+            Highway geometric design, bridge structural engineering, hydrological modeling, and resident construction supervision across 145.8 km of classified road corridors since 2011.
           </p>
           <div class="hero-btn-row">
             <a href="#projects" class="btn-primary">
@@ -3149,7 +3149,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </div>
                 <h3 class="telemetry-title">Berga River Girder Bridge (P-11)</h3>
                 <p class="telemetry-slide-desc">
-                  Heavy 22-meter reinforced concrete girder river crossing engineered with reinforced concrete abutments, wing walls, and intensive foundation scour protection.
+                  22.0 m single-span reinforced concrete girder crossing with RC abutments, wing walls, and foundation scour protection.
                 </p>
                 <div class="telemetry-spec-grid">
                   <div class="spec-item">
@@ -3179,13 +3179,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                     <img src="assets/projects/proj_7_ejere_arertu.jpg?v=__V__" alt="Ejere-Arertu Gravel Road Project" class="telemetry-img" width="1280" height="720">
                   </picture>
                   <div class="carousel-pill-overlay">
-                    <span class="carousel-pill amber">FLAGSHIP HIGHWAY</span>
+                    <span class="carousel-pill amber">DC-2 CORRIDOR</span>
                     <span class="carousel-pill">27.0 KM</span>
                   </div>
                 </div>
                 <h3 class="telemetry-title">Ejere-Arertu Road Project (P-07)</h3>
                 <p class="telemetry-slide-desc">
-                  Axulal's largest continuous highway corridor: 27.0 km of all-weather alignment engineered through expansive vertisols with 26 culverts and 3 major box structures.
+                  27.0 km all-weather gravel corridor engineered across expansive vertisols with 26 slab/pipe culverts and 3 reinforced concrete box structures.
                 </p>
                 <div class="telemetry-spec-grid">
                   <div class="spec-item">
@@ -3320,7 +3320,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="container">
         <div class="section-head">
           <span class="section-tag">ABOUT AXULAL</span>
-          <h2 class="section-title">Institutional Engineering Excellence</h2>
+          <h2 class="section-title">Established Civil Engineering Practice</h2>
           <p class="section-desc">
             Established in 2011 in Addis Ababa, Axulal Consulting Engineers PLC (አክሱላል) is a Category-1 civil engineering consultancy specializing in road corridor design, structural bridges, and resident construction supervision.
           </p>
@@ -3338,18 +3338,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
           <div class="about-bento-card">
             <span class="about-card-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-            <h3 class="about-card-title">Specialized Engineering Directorate</h3>
+            <h3 class="about-card-title">Highway &amp; Bridge Engineering Team</h3>
             <p class="about-card-text">
-              Led by senior highway and structural engineers with extensive field experience across Ethiopian mountainous topography, expansive volcanic soils, seasonal flood basins, and modern CAD route geometry.
+              Led by senior highway and structural engineers experienced in Ethiopian highland terrain, expansive black-cotton soils, seasonal floodplains, and CAD route alignment.
             </p>
             <div class="about-card-highlight">Senior Highway &amp; Bridge Engineers</div>
           </div>
 
           <div class="about-bento-card">
             <span class="about-card-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-            <h3 class="about-card-title">Rigorous Field Quality Control</h3>
+            <h3 class="about-card-title">Field &amp; Laboratory Quality Control</h3>
             <p class="about-card-text">
-              Strict adherence to AASHTO, ERA, and Ethiopian road design manuals. Systematic quality testing including 98% Modified AASHTO sub-base compaction control, concrete cube compressive testing, and rebar validation.
+              Design and supervision compliant with AASHTO and ERA manuals, backed by 98% Modified AASHTO compaction control, concrete cube crushing, and rebar tensile testing.
             </p>
             <div class="about-card-highlight">Authority Acceptance on All 145.8 km Delivered</div>
           </div>
@@ -3362,9 +3362,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="container">
         <div class="section-head">
           <span class="section-tag">CORE DISCIPLINES</span>
-          <h2 class="section-title">Comprehensive Engineering Services</h2>
+          <h2 class="section-title">Core Engineering Services</h2>
           <p class="section-desc">
-            From initial route reconnaissance and hydrological catchment modeling to detailed CAD blueprinting and full-time resident site supervision.
+            From route reconnaissance and hydrological modeling to detailed CAD design, tender documentation, and resident site supervision.
           </p>
         </div>
 
@@ -3429,7 +3429,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="container">
         <div class="section-head">
           <span class="section-tag">ENGINEERING PORTFOLIO</span>
-          <h2 class="section-title">Regional Infrastructure Showcase</h2>
+          <h2 class="section-title">Delivered Road &amp; Bridge Projects</h2>
           <p class="section-desc">
             Selected highway alignments and reinforced concrete river crossings delivered for the Oromiya Road Authority.
           </p>
@@ -3452,7 +3452,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <!-- Expansion Trigger -->
         <div class="show-all-wrap">
           <button id="projectsToggleBtn" class="btn-show-all">
-            <span>Showing 5 Flagship Projects &middot; Open Complete Technical Ledger (12 Projects)</span>
+            <span>Showing 5 of 12 Projects &middot; Show All Projects</span>
             <span>&darr;</span>
           </button>
         </div>
@@ -3463,10 +3463,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <section class="section-wrap alt" id="gallery">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">RESIDENT SUPERVISION EVIDENCE</span>
-          <h2 class="section-title">Construction Lifecycle Documentation</h2>
+          <span class="section-tag">FIELD SUPERVISION ARCHIVE</span>
+          <h2 class="section-title">Construction Supervision Gallery</h2>
           <p class="section-desc">
-            Chronological photographic evidence of engineering supervision: from mechanical rock ripping and compaction QC to final camber handover.
+            Field photographs documenting each stage of supervision, from rock excavation and sub-base compaction to bridge falsework and final handover.
           </p>
         </div>
 
@@ -3476,7 +3476,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <div class="show-all-wrap">
           <button id="galleryToggleBtn" class="btn-show-all">
-            <span>Showing 4 Initial Lifecycle Plates &middot; Open Complete Photographic Archive (12 Plates)</span>
+            <span>Showing 4 of 12 Field Plates &middot; Show All 12 Plates</span>
             <span>&darr;</span>
           </button>
         </div>
@@ -3536,9 +3536,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="container">
         <div class="section-head">
           <span class="section-tag">TENDER &amp; PROJECT INQUIRIES</span>
-          <h2 class="section-title">Initiate a Project Partnership</h2>
+          <h2 class="section-title">Request a Tender Consultation</h2>
           <p class="section-desc">
-            Connect directly with our engineering directorate to submit an RFP, discuss an upcoming road or bridge tender, or schedule a technical consultation.
+            Contact our Addis Ababa office to submit an RFP, discuss an upcoming road or bridge tender, or arrange a technical review.
           </p>
         </div>
 
@@ -3546,12 +3546,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           
           <!-- Left Tender Submission Desk & Consultations Card -->
           <div class="terminal-card">
-            <h3>Tender Submission Desk &amp; Consultations</h3>
+            <h3>Tender Desk &amp; Direct Contacts</h3>
             
             <div class="hq-info-row">
               <div class="hq-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
               <div class="hq-text">
-                <h4>Engineering Proposal Review</h4>
+                <h4>RFP &amp; Tender Review</h4>
                 <p>All RFP submissions, project specifications, and tender terms of reference are reviewed directly by our Principal Highway and Bridge Engineers within 24–48 hours.</p>
               </div>
             </div>

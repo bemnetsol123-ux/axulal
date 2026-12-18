@@ -13,8 +13,8 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_7_ejere_arertu.jpg",
     "chainage": "STA 0+000 - STA 27+000",
     "structures": "26 Slab/Pipe Culverts, 3 Box Culverts, 950m Retaining Walls",
-    "desc": "Our largest continuous alignment: 27.0 kilometers of all-weather classified road engineered through complex catchment basins, featuring heavy rock cut benching and comprehensive community link ramps.",
-    "badge": "FLAGSHIP CORRIDOR",
+    "desc": "27.0 km all-weather gravel corridor engineered across seasonal catchment basins, with rock-cut benching, 26 slab/pipe culverts, and community access ramps.",
+    "badge": "DC-2 HIGHWAY",
     "pill": "27.0 KM ALIGNMENT"
   },
   {
@@ -49,7 +49,7 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_1_ginchi_danisa.jpg",
     "chainage": "STA 0+000 - STA 15+500",
     "structures": "14 Slab Culverts, 2 Box Culverts, 1,200m Stone Retaining Walls",
-    "desc": "15.5 km mountainous highway corridor featuring 1,200m mortared stone masonry retaining structures and heavy hydraulic box culverts engineered for intensive seasonal runoff.",
+    "desc": "15.5 km mountainous highway corridor featuring 1,200m of mortared stone masonry retaining walls and reinforced concrete box culverts sized for seasonal highland runoff.",
     "badge": "HIGHWAY",
     "pill": "15.5 KM"
   },
@@ -85,7 +85,7 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_2_asgori_kotoba.jpg",
     "chainage": "STA 0+000 - STA 22+500 (Dual Contract Lots)",
     "structures": "18 Pipe Culverts, 4 Box Culverts, 800m Hillside Retaining Walls",
-    "desc": "Major agrarian connector featuring 18 pipe culverts, 4 multi-barrel box culverts, and heavy hillside cut benching.",
+    "desc": "Dual-lot rural connector incorporating 18 pipe culverts, 4 multi-barrel box culverts, and 800m of hillside cut benching.",
     "badge": "DUAL LOT",
     "pill": "22.5 KM"
   },
@@ -103,7 +103,7 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_8_ejere_kake.jpg",
     "chainage": "STA 0+000 - STA 21+500",
     "structures": "19 Slab/Pipe Culverts, 2 Major Box Culverts, Mountain Cuts",
-    "desc": "Mountainous rural highway connecting agricultural trade centers across West Shewa with comprehensive drainage catchment engineering.",
+    "desc": "21.5 km mountainous corridor linking West Shewa agricultural centers with 19 cross-drainage culverts and 2 RC box culverts.",
     "badge": "HIGHWAY",
     "pill": "21.5 KM"
   },
@@ -139,7 +139,7 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_3_asgori_link.jpg",
     "chainage": "STA 0+000 - STA 8+500",
     "structures": "8 Slab Culverts, Ditch Linings, Slope Stabilizations",
-    "desc": "Feeder corridor integrating local communities into the main transport artery, engineered to withstand intense seasonal rains.",
+    "desc": "8.5 km feeder road linking rural settlements to the main corridor, with 8 slab culverts, lined ditches, and slope stabilization.",
     "badge": "FEEDER",
     "pill": "8.5 KM"
   },
@@ -175,7 +175,7 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_5_asgori_roge.jpg",
     "chainage": "STA 0+000 - STA 6+200",
     "structures": "6 Pipe Culverts, Selected Granular Fill",
-    "desc": "Vital regional agricultural connector built to ERA DC-2 standards with optimized longitudinal slopes and cross-fall campering.",
+    "desc": "6.2 km ERA DC-2 feeder road engineered with balanced longitudinal gradients, 4% cross-fall cambering, and 6 pipe culverts.",
     "badge": "FEEDER",
     "pill": "6.2 KM"
   },
@@ -211,7 +211,7 @@ window.AXULAL_PROJECTS = [
     "img": "assets/projects/proj_12_holota_kake.jpg",
     "chainage": "STA 0+000 - STA 9+600",
     "structures": "9 Pipe/Slab Culverts, Retaining Masonry at River Approaches",
-    "desc": "Scenic and technically rigorous route providing all-weather access across the Berga River catchment area.",
+    "desc": "9.6 km all-weather corridor across the Berga River catchment, with 9 culverts and mortared masonry river-approach protection.",
     "badge": "CORRIDOR",
     "pill": "9.6 KM"
   }
@@ -263,7 +263,7 @@ window.AXULAL_GALLERY = [
     "phase": "PHASE 6 \u00b7 SURFACING",
     "img": "assets/gallery/plate_05_road_alignment.jpg",
     "category": "surfacing",
-    "desc": "Completed all-weather DC-2 gravel carriageway with 4% cross-fall camber smoothly winding through rural Oromia."
+    "desc": "Completed all-weather DC-2 gravel carriageway with 4% cross-fall camber across rural Oromiya."
   },
   {
     "plate": "PLATE 07",

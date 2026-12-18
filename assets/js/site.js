@@ -110,9 +110,9 @@ document.addEventListener('DOMContentLoaded', function() {
       } else {
         projectsToggleBtn.style.display = 'inline-flex';
         if (projectsExpanded) {
-          projectsToggleBtn.innerHTML = '<span>Showing All ' + matchingCards.length + ' Projects &middot; Show Less</span><span>&uarr;</span>';
+          projectsToggleBtn.innerHTML = '<span>Showing All ' + matchingCards.length + ' Projects &middot; Show Fewer</span><span>&uarr;</span>';
         } else {
-          projectsToggleBtn.innerHTML = '<span>Showing 5 of ' + matchingCards.length + ' Projects &middot; Open Complete Technical Ledger</span><span>&darr;</span>';
+          projectsToggleBtn.innerHTML = '<span>Showing 5 of ' + matchingCards.length + ' Projects &middot; Show All Projects</span><span>&darr;</span>';
         }
       }
     }
@@ -152,9 +152,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
       if (galleryExpanded) {
-        galleryToggleBtn.innerHTML = '<span>Showing All 12 Lifecycle Plates &middot; Show Less</span><span>&uarr;</span>';
+        galleryToggleBtn.innerHTML = '<span>Showing All 12 Field Plates &middot; Show Fewer</span><span>&uarr;</span>';
       } else {
-        galleryToggleBtn.innerHTML = '<span>Showing 4 Initial Lifecycle Plates &middot; Open Complete Photographic Archive (12 Plates)</span><span>&darr;</span>';
+        galleryToggleBtn.innerHTML = '<span>Showing 4 of 12 Field Plates &middot; Show All 12 Plates</span><span>&darr;</span>';
       }
     });
   }
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHtml;
         if (formAlert) {
-          formAlert.textContent = '✓ Thank you! Your RFP inquiry has been transmitted to our engineering directorate. A senior engineer will review your scope and reply within 24–48 hours.';
+          formAlert.textContent = '✓ Thank you. Your RFP inquiry has been sent to our engineering office; a senior engineer will reply within 24–48 hours.';
           formAlert.className = 'form-status-alert success';
         }
         rfpForm.reset();

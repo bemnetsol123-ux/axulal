@@ -4,7 +4,6 @@
   --brand-violet-soft: #f4effa;
   --brand-violet-glow: rgba(78, 42, 132, 0.35);
   --accent-amber: #e67e22;
-  --accent-amber-soft: #fef5ec;
   --accent-emerald: #10b981;
   --text-main: #0f172a;
   --text-muted: #475569;
@@ -372,7 +371,7 @@ img {
   transform: scale(0.95);
 }
 .carousel-arrow-btn:focus-visible {
-  outline: 2px solid var(--brand-amber);
+  outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
@@ -429,9 +428,9 @@ img {
   letter-spacing: 0.5px;
 }
 .carousel-pill.amber {
-  background: var(--brand-amber);
+  background: var(--accent-amber);
   color: #0b1120;
-  border-color: var(--brand-amber);
+  border-color: var(--accent-amber);
 }
 
 .telemetry-slide-desc {
@@ -467,7 +466,7 @@ img {
   transition: all 0.25s ease;
 }
 .carousel-dot.active {
-  background: var(--brand-amber);
+  background: var(--accent-amber);
   width: 26px;
   border-radius: 5px;
 }
@@ -475,7 +474,7 @@ img {
   background: rgba(255, 255, 255, 0.6);
 }
 .carousel-dot:focus-visible {
-  outline: 2px solid var(--brand-amber);
+  outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
@@ -501,7 +500,7 @@ img {
   color: #ffffff;
 }
 .btn-carousel-spec:focus-visible {
-  outline: 2px solid var(--brand-amber);
+  outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
@@ -512,7 +511,7 @@ img {
   left: 0;
   height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-violet), var(--brand-amber));
+  background: linear-gradient(90deg, var(--brand-violet), var(--accent-amber));
   transition: width 0.1s linear;
 }
 
@@ -1681,7 +1680,7 @@ footer#site-footer {
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-violet) 0%, var(--brand-amber) 100%);
+  background: linear-gradient(90deg, var(--brand-violet) 0%, var(--accent-amber) 100%);
   transition: width 0.06s linear;
   z-index: 101;
   pointer-events: none;
@@ -1715,12 +1714,12 @@ footer#site-footer {
   pointer-events: auto;
 }
 .scroll-to-top:hover {
-  background: var(--brand-violet-hover);
+  background: var(--brand-violet-dark);
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 14px 30px rgba(78, 42, 132, 0.45);
 }
 .scroll-to-top:focus-visible {
-  outline: 3px solid var(--brand-amber);
+  outline: 3px solid var(--accent-amber);
   outline-offset: 3px;
 }
 @media (max-width: 575px) {
@@ -1743,7 +1742,7 @@ footer#site-footer {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--brand-amber);
+  background: var(--accent-amber);
   border-radius: 2px;
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1777,5 +1776,101 @@ footer#site-footer {
   }
   .scroll-to-top {
     transition: none !important;
+  }
+  .carousel-slide.active .telemetry-img,
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLESHEET (Corporate Profile Summary)
+   ========================================================================== */
+@media print {
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .site-header,
+  #mobileDrawer,
+  .marquee-bar,
+  .hero-btn-row,
+  .carousel-nav-controls,
+  .carousel-footer-bar,
+  .carousel-slide-timer,
+  .hub-tabs-wrap,
+  .show-all-wrap,
+  .btn-view-spec,
+  .lifecycle-inspect-pill,
+  #btnScrollToTop,
+  .modal-backdrop,
+  .map-frame-wrap,
+  #rfpForm,
+  .back-to-top-btn,
+  button[onclick*="window.print"] {
+    display: none !important;
+  }
+  .hero-viewport {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 1rem 0 !important;
+    border-bottom: 2px solid #0f172a;
+  }
+  .hero-grid-overlay,
+  .hero-viewport::before {
+    display: none !important;
+  }
+  .hero-title,
+  .hero-title .highlight,
+  .telemetry-title {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .hero-desc,
+  .telemetry-slide-desc {
+    color: #334155 !important;
+  }
+  .telemetry-card.carousel-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .spec-item {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .spec-value {
+    color: #0f172a !important;
+  }
+  .section-wrap {
+    padding: 1.5rem 0 !important;
+  }
+  .about-bento-card,
+  .service-card,
+  .bento-card,
+  .credential-badge-card,
+  .terminal-card,
+  .stat-box,
+  #site-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  #site-footer {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-top: 2px solid #0f172a;
+    padding: 1.5rem 0 !important;
+  }
+  .footer-hq-item strong,
+  .footer-hq-item p,
+  .footer-hq-item a,
+  .footer-bottom {
+    color: #0f172a !important;
   }
 }

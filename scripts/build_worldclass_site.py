@@ -34,7 +34,7 @@ INDEX_FILE = BASE_DIR / "index.html"
 ROBOTS_FILE = BASE_DIR / "robots.txt"
 SITEMAP_FILE = BASE_DIR / "sitemap.xml"
 
-ASSET_VERSION = "25"
+ASSET_VERSION = "26"
 WEBP_QUALITY = 82
 
 PROJECTS_DATA = [
@@ -364,7 +364,6 @@ CSS = r"""
   --brand-violet-soft: #f4effa;
   --brand-violet-glow: rgba(78, 42, 132, 0.35);
   --accent-amber: #e67e22;
-  --accent-amber-soft: #fef5ec;
   --accent-emerald: #10b981;
   --text-main: #0f172a;
   --text-muted: #475569;
@@ -732,7 +731,7 @@ img {
   transform: scale(0.95);
 }
 .carousel-arrow-btn:focus-visible {
-  outline: 2px solid var(--brand-amber);
+  outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
@@ -789,9 +788,9 @@ img {
   letter-spacing: 0.5px;
 }
 .carousel-pill.amber {
-  background: var(--brand-amber);
+  background: var(--accent-amber);
   color: #0b1120;
-  border-color: var(--brand-amber);
+  border-color: var(--accent-amber);
 }
 
 .telemetry-slide-desc {
@@ -827,7 +826,7 @@ img {
   transition: all 0.25s ease;
 }
 .carousel-dot.active {
-  background: var(--brand-amber);
+  background: var(--accent-amber);
   width: 26px;
   border-radius: 5px;
 }
@@ -835,7 +834,7 @@ img {
   background: rgba(255, 255, 255, 0.6);
 }
 .carousel-dot:focus-visible {
-  outline: 2px solid var(--brand-amber);
+  outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
@@ -861,7 +860,7 @@ img {
   color: #ffffff;
 }
 .btn-carousel-spec:focus-visible {
-  outline: 2px solid var(--brand-amber);
+  outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
@@ -872,7 +871,7 @@ img {
   left: 0;
   height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-violet), var(--brand-amber));
+  background: linear-gradient(90deg, var(--brand-violet), var(--accent-amber));
   transition: width 0.1s linear;
 }
 
@@ -2041,7 +2040,7 @@ footer#site-footer {
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-violet) 0%, var(--brand-amber) 100%);
+  background: linear-gradient(90deg, var(--brand-violet) 0%, var(--accent-amber) 100%);
   transition: width 0.06s linear;
   z-index: 101;
   pointer-events: none;
@@ -2075,12 +2074,12 @@ footer#site-footer {
   pointer-events: auto;
 }
 .scroll-to-top:hover {
-  background: var(--brand-violet-hover);
+  background: var(--brand-violet-dark);
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 14px 30px rgba(78, 42, 132, 0.45);
 }
 .scroll-to-top:focus-visible {
-  outline: 3px solid var(--brand-amber);
+  outline: 3px solid var(--accent-amber);
   outline-offset: 3px;
 }
 @media (max-width: 575px) {
@@ -2103,7 +2102,7 @@ footer#site-footer {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--brand-amber);
+  background: var(--accent-amber);
   border-radius: 2px;
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2138,6 +2137,102 @@ footer#site-footer {
   .scroll-to-top {
     transition: none !important;
   }
+  .carousel-slide.active .telemetry-img,
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLESHEET (Corporate Profile Summary)
+   ========================================================================== */
+@media print {
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .site-header,
+  #mobileDrawer,
+  .marquee-bar,
+  .hero-btn-row,
+  .carousel-nav-controls,
+  .carousel-footer-bar,
+  .carousel-slide-timer,
+  .hub-tabs-wrap,
+  .show-all-wrap,
+  .btn-view-spec,
+  .lifecycle-inspect-pill,
+  #btnScrollToTop,
+  .modal-backdrop,
+  .map-frame-wrap,
+  #rfpForm,
+  .back-to-top-btn,
+  button[onclick*="window.print"] {
+    display: none !important;
+  }
+  .hero-viewport {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 1rem 0 !important;
+    border-bottom: 2px solid #0f172a;
+  }
+  .hero-grid-overlay,
+  .hero-viewport::before {
+    display: none !important;
+  }
+  .hero-title,
+  .hero-title .highlight,
+  .telemetry-title {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .hero-desc,
+  .telemetry-slide-desc {
+    color: #334155 !important;
+  }
+  .telemetry-card.carousel-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .spec-item {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .spec-value {
+    color: #0f172a !important;
+  }
+  .section-wrap {
+    padding: 1.5rem 0 !important;
+  }
+  .about-bento-card,
+  .service-card,
+  .bento-card,
+  .credential-badge-card,
+  .terminal-card,
+  .stat-box,
+  #site-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  #site-footer {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-top: 2px solid #0f172a;
+    padding: 1.5rem 0 !important;
+  }
+  .footer-hq-item strong,
+  .footer-hq-item p,
+  .footer-hq-item a,
+  .footer-bottom {
+    color: #0f172a !important;
+  }
 }
 """
 
@@ -2152,6 +2247,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!focusableEls.length) return;
     var firstEl = focusableEls[0];
     var lastEl = focusableEls[focusableEls.length - 1];
+
+    setTimeout(function() {
+      firstEl.focus();
+    }, 20);
 
     modalElement.onkeydown = function(e) {
       if (e.key === 'Tab') {
@@ -2170,14 +2269,15 @@ document.addEventListener('DOMContentLoaded', function() {
     };
   }
 
-  function closeModal(modalElement) {
+  function closeModal(modalElement, restoreFocus) {
+    if (typeof restoreFocus === 'undefined') restoreFocus = true;
     modalElement.classList.remove('open');
     document.body.style.overflow = '';
     modalElement.onkeydown = null;
-    if (lastFocusedElement) {
+    if (restoreFocus && lastFocusedElement) {
       lastFocusedElement.focus();
-      lastFocusedElement = null;
     }
+    lastFocusedElement = null;
   }
 
   // 1. Mobile Drawer Toggle with Accessible State
@@ -2191,12 +2291,20 @@ document.addEventListener('DOMContentLoaded', function() {
       mobileToggleBtn.innerHTML = isOpen ? '&#9776;' : '&times;';
     });
 
+    function closeMobileDrawer() {
+      mobileDrawer.style.display = 'none';
+      mobileToggleBtn.setAttribute('aria-expanded', 'false');
+      mobileToggleBtn.innerHTML = '&#9776;';
+    }
+
     document.querySelectorAll('[data-close-drawer]').forEach(function(link) {
-      link.addEventListener('click', function() {
-        mobileDrawer.style.display = 'none';
-        mobileToggleBtn.setAttribute('aria-expanded', 'false');
-        mobileToggleBtn.innerHTML = '&#9776;';
-      });
+      link.addEventListener('click', closeMobileDrawer);
+    });
+
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 991 && mobileDrawer.style.display === 'block') {
+        closeMobileDrawer();
+      }
     });
   }
 
@@ -2219,12 +2327,21 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
+    var visibleCount = projectsExpanded ? matchingCards.length : Math.min(matchingCards.length, 5);
+    var firstShouldSpan = (visibleCount % 2 === 1);
+
     matchingCards.forEach(function(card, idx) {
+      card.classList.remove('bento-hero');
       if (!projectsExpanded && idx >= 5) {
         card.style.display = 'none';
       } else {
         card.style.display = 'flex';
         card.classList.add('is-revealed');
+        if (idx === 0 && firstShouldSpan) {
+          card.classList.add('bento-hero');
+        } else if (visibleCount > 5 && idx === 5 && visibleCount % 2 === 1) {
+          card.classList.add('bento-hero');
+        }
       }
     });
 
@@ -2247,6 +2364,7 @@ document.addEventListener('DOMContentLoaded', function() {
       hubTabs.forEach(function(t) { t.classList.remove('active'); });
       tab.classList.add('active');
       currentHub = tab.getAttribute('data-hub');
+      projectsExpanded = false;
       applyProjectFilters();
     });
   });
@@ -2325,6 +2443,13 @@ document.addEventListener('DOMContentLoaded', function() {
       openProjectModal(id, btn);
     });
   });
+
+  var modalInquireBtn = document.getElementById('modalInquireBtn');
+  if (modalInquireBtn && projectModal) {
+    modalInquireBtn.addEventListener('click', function() {
+      closeModal(projectModal, false);
+    });
+  }
 
   if (modalCloseBtn && projectModal) {
     modalCloseBtn.addEventListener('click', function() {
@@ -2464,6 +2589,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var slideDuration = 5500; // ms
     var slideTimer = null;
     var isPaused = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function updateSlide(index) {
       if (index < 0) index = totalSlides - 1;
@@ -2516,19 +2642,29 @@ document.addEventListener('DOMContentLoaded', function() {
         timerBar.style.transition = 'none';
         timerBar.style.width = '0%';
         void timerBar.offsetWidth; // trigger reflow
-        if (!isPaused) {
+        if (!isPaused && !reduceMotion) {
           timerBar.style.transition = 'width ' + slideDuration + 'ms linear';
           timerBar.style.width = '100%';
         }
       }
 
       clearTimeout(slideTimer);
-      if (!isPaused) {
+      if (!isPaused && !reduceMotion) {
         slideTimer = setTimeout(function() {
           updateSlide(currentIndex + 1);
         }, slideDuration);
       }
     }
+
+    featuredCarousel.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateSlide(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        updateSlide(currentIndex + 1);
+      }
+    });
 
     if (prevBtn) {
       prevBtn.addEventListener('click', function(e) {
@@ -2879,7 +3015,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       <div class="header-cta-group">
         <a href="tel:+251111582107" class="phone-direct">
-          <span aria-hidden="true">📞</span> +251 111 582107
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +251 111 582107
         </a>
         <a href="#contact" class="btn-primary btn-header-cta">
           <span class="btn-cta-full">Request RFP &rarr;</span>
@@ -2918,7 +3054,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <!-- Left Hero Column -->
         <div>
           <div class="hero-badge-pill">
-            <span aria-hidden="true">🏛️</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>CATEGORY-1 HIGHWAY &amp; BRIDGE CONSULTANTS</span>
           </div>
           <h1 class="hero-title">
@@ -2934,7 +3070,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <span>&darr;</span>
             </a>
             <a href="#credentials" class="btn-secondary-glass">
-              <span>📄 Corporate Profile</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> <span>Corporate Profile</span>
             </a>
           </div>
         </div>
@@ -2956,7 +3092,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <button type="button" class="carousel-arrow-btn" id="carouselNextBtn" aria-label="Next Featured Project">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
                 </button>
-                <span class="telemetry-live-dot" title="Live technical specifications">SPEC HUD</span>
+                <span class="telemetry-tag" style="color:#10b981;">TECHNICAL SPEC</span>
               </div>
             </div>
 
@@ -3192,7 +3328,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <div class="about-bento-grid">
           <div class="about-bento-card">
-            <span class="about-card-icon" aria-hidden="true">🏛️</span>
+            <span class="about-card-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
             <h3 class="about-card-title">15-Year Proven Track Record</h3>
             <p class="about-card-text">
               Registered under FDRE Licensure #01/ORA/2011 with accreditation from the Ministry of Urban Development and Infrastructure (MoUDI) and the Ethiopian Roads Administration (ERA). Partnering with the Oromiya Road Authority (ORA) since 2011.
@@ -3201,7 +3337,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="about-bento-card">
-            <span class="about-card-icon" aria-hidden="true">📐</span>
+            <span class="about-card-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
             <h3 class="about-card-title">Specialized Engineering Directorate</h3>
             <p class="about-card-text">
               Led by senior highway and structural engineers with extensive field experience across Ethiopian mountainous topography, expansive volcanic soils, seasonal flood basins, and modern CAD route geometry.
@@ -3210,7 +3346,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="about-bento-card">
-            <span class="about-card-icon" aria-hidden="true">🔬</span>
+            <span class="about-card-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
             <h3 class="about-card-title">Rigorous Field Quality Control</h3>
             <p class="about-card-text">
               Strict adherence to AASHTO, ERA, and Ethiopian road design manuals. Systematic quality testing including 98% Modified AASHTO sub-base compaction control, concrete cube compressive testing, and rebar validation.
@@ -3234,7 +3370,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <div class="services-grid">
           <div class="service-card">
-            <div class="service-icon-box" aria-hidden="true">🛣️</div>
+            <div class="service-icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L8 5"/><path d="M16 5l4 14"/><path d="M12 6v2"/><path d="M12 11v2"/><path d="M12 16v2"/></svg></div>
             <h3 class="service-title">Road Feasibility &amp; Geometric Design</h3>
             <p class="service-text">
               Complete horizontal and vertical alignment optimization, earthwork cut/fill mass haul balancing, cross-fall cambering, and pavement layering across DC-1 to DC-4 road classes.
@@ -3247,7 +3383,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="service-card">
-            <div class="service-icon-box" aria-hidden="true">🌉</div>
+            <div class="service-icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15h20"/><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M6 15v4"/><path d="M18 15v4"/></svg></div>
             <h3 class="service-title">Bridge &amp; Structural Engineering</h3>
             <p class="service-text">
               Detailed structural engineering for reinforced concrete girder bridges, pier columns, deep foundation footings, and AASHTO HS20-44 live load calculations over high-discharge river basins.
@@ -3260,7 +3396,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="service-card">
-            <div class="service-icon-box" aria-hidden="true">💧</div>
+            <div class="service-icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
             <h3 class="service-title">Hydrology &amp; Drainage Modeling</h3>
             <p class="service-text">
               Catchment basin runoff calculations and hydraulic dimensioning for multi-barrel RC box culverts, pipe culverts, mortared stone masonry headwalls, and erosion protection aprons.
@@ -3273,7 +3409,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="service-card">
-            <div class="service-icon-box" aria-hidden="true">📋</div>
+            <div class="service-icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
             <h3 class="service-title">Resident Supervision &amp; Oversight</h3>
             <p class="service-text">
               Full-time resident engineers providing on-site quality assurance, field testing verification, contractor compliance audits, measurement validation, and handover inspections.
@@ -3295,7 +3431,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <span class="section-tag">ENGINEERING PORTFOLIO</span>
           <h2 class="section-title">Regional Infrastructure Showcase</h2>
           <p class="section-desc">
-            Structured bento showcase highlighting high-capacity road alignments and reinforced concrete river crossings delivered for the Oromiya Road Authority.
+            Selected highway alignments and reinforced concrete river crossings delivered for the Oromiya Road Authority.
           </p>
         </div>
 
@@ -3360,7 +3496,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <div class="credentials-grid">
           <div class="credential-badge-card">
-            <div class="credential-icon" aria-hidden="true">📜</div>
+            <div class="credential-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <h3 class="credential-title">Category-1 Licensure</h3>
             <div class="credential-meta">FDRE REG #01/ORA/2011</div>
             <p class="credential-desc">
@@ -3369,7 +3505,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="credential-badge-card">
-            <div class="credential-icon" aria-hidden="true">🏛️</div>
+            <div class="credential-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
             <h3 class="credential-title">Ministry Accredited</h3>
             <div class="credential-meta">MoUDI &amp; ERA ACCREDITED</div>
             <p class="credential-desc">
@@ -3378,7 +3514,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
 
           <div class="credential-badge-card">
-            <div class="credential-icon" aria-hidden="true">🏆</div>
+            <div class="credential-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
             <h3 class="credential-title">15-Year Track Record</h3>
             <div class="credential-meta">OVER 145.8 KM DELIVERED</div>
             <p class="credential-desc">
@@ -3389,7 +3525,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <div style="text-align:center; margin-top:2.5rem;">
           <button onclick="window.print()" class="btn-secondary-glass" style="color:var(--text-main); border-color:var(--border-line);">
-            <span>🖨️ Print / Save Corporate Summary</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> <span>Print / Save Corporate Summary</span>
           </button>
         </div>
       </div>
@@ -3413,7 +3549,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <h3>Tender Submission Desk &amp; Consultations</h3>
             
             <div class="hq-info-row">
-              <div class="hq-icon" aria-hidden="true">📋</div>
+              <div class="hq-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
               <div class="hq-text">
                 <h4>Engineering Proposal Review</h4>
                 <p>All RFP submissions, project specifications, and tender terms of reference are reviewed directly by our Principal Highway and Bridge Engineers within 24–48 hours.</p>
@@ -3421,7 +3557,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
 
             <div class="hq-info-row">
-              <div class="hq-icon" aria-hidden="true">📞</div>
+              <div class="hq-icon" aria-hidden="true" style="color:var(--brand-violet);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
               <div class="hq-text">
                 <h4>Direct Contact Lines &amp; Tender Desk</h4>
                 <p>Tender Submissions: <a href="mailto:tenders@axulalengineers.com"><strong>tenders@axulalengineers.com</strong></a><br>
@@ -3445,7 +3581,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
 
             <p class="tender-notice">
-              📍 Corporate headquarters, statutory registration, and postal address are detailed in the Headquarters Desk below.
+              Corporate headquarters, statutory registration, and postal address are detailed in the Headquarters Desk below.
             </p>
           </div>
 
@@ -3477,7 +3613,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <div class="form-row-2 form-group">
                 <div>
                   <label class="form-label" for="rfpEmail">Email Address *</label>
-                  <input type="email" id="rfpEmail" name="email" class="form-control" placeholder="name@domain.gov.et" required>
+                  <input type="email" id="rfpEmail" name="email" class="form-control" placeholder="name@organization.com" required>
                 </div>
                 <div>
                   <label class="form-label" for="rfpPhone">Phone Number *</label>
@@ -3534,7 +3670,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <h4 class="footer-hq-title">Headquarters Desk</h4>
           <div class="footer-hq-grid">
             <div class="footer-hq-item">
-              <span class="fhq-icon" aria-hidden="true">📍</span>
+              <span class="fhq-icon" aria-hidden="true" style="color:var(--accent-amber);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <div>
                 <strong>Location</strong>
                 <p>Adwa Square, Katekse Building, Third floor<br>
@@ -3544,7 +3680,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
 
             <div class="footer-hq-item">
-              <span class="fhq-icon" aria-hidden="true">📞</span>
+              <span class="fhq-icon" aria-hidden="true" style="color:var(--accent-amber);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
               <div>
                 <strong>Telephone &amp; FAX</strong>
                 <p>Tel: <a href="tel:+251111582107"><strong>+251 111 582107</strong></a><br>
@@ -3554,7 +3690,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
 
             <div class="footer-hq-item">
-              <span class="fhq-icon" aria-hidden="true">📮</span>
+              <span class="fhq-icon" aria-hidden="true" style="color:var(--accent-amber);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
               <div>
                 <strong>Postal &amp; Direct Mail</strong>
                 <p>P.O. Box: <strong>26061/1000</strong>, Addis Ababa<br>
@@ -3610,7 +3746,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
 
       <div style="text-align:right; margin-top:1.5rem;">
-        <a href="#contact" class="btn-primary" onclick="document.getElementById('projectModal').classList.remove('open'); document.body.style.overflow='';" style="padding:0.6rem 1.25rem;">
+        <a href="#contact" class="btn-primary" id="modalInquireBtn" style="padding:0.6rem 1.25rem;">
           Inquire About This Corridor &rarr;
         </a>
       </div>
@@ -3750,7 +3886,7 @@ def render_gallery_cards(gallery):
             <span class="lifecycle-phase-tag">{g['phase']}</span>
             <div class="lifecycle-caption-bar">
               <span class="lifecycle-title">{g['title']}</span>
-              <span class="lifecycle-inspect-pill">🔍 Inspect</span>
+              <span class="lifecycle-inspect-pill" style="display:inline-flex;align-items:center;gap:0.3rem;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Inspect</span>
             </div>
           </div>
         </figure>"""

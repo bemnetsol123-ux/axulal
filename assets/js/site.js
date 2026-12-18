@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var firstEl = focusableEls[0];
     var lastEl = focusableEls[focusableEls.length - 1];
 
+    setTimeout(function() {
+      firstEl.focus();
+    }, 20);
+
     modalElement.onkeydown = function(e) {
       if (e.key === 'Tab') {
         if (e.shiftKey) {
@@ -24,14 +28,15 @@ document.addEventListener('DOMContentLoaded', function() {
     };
   }
 
-  function closeModal(modalElement) {
+  function closeModal(modalElement, restoreFocus) {
+    if (typeof restoreFocus === 'undefined') restoreFocus = true;
     modalElement.classList.remove('open');
     document.body.style.overflow = '';
     modalElement.onkeydown = null;
-    if (lastFocusedElement) {
+    if (restoreFocus && lastFocusedElement) {
       lastFocusedElement.focus();
-      lastFocusedElement = null;
     }
+    lastFocusedElement = null;
   }
 
   // 1. Mobile Drawer Toggle with Accessible State
@@ -45,12 +50,20 @@ document.addEventListener('DOMContentLoaded', function() {
       mobileToggleBtn.innerHTML = isOpen ? '&#9776;' : '&times;';
     });
 
+    function closeMobileDrawer() {
+      mobileDrawer.style.display = 'none';
+      mobileToggleBtn.setAttribute('aria-expanded', 'false');
+      mobileToggleBtn.innerHTML = '&#9776;';
+    }
+
     document.querySelectorAll('[data-close-drawer]').forEach(function(link) {
-      link.addEventListener('click', function() {
-        mobileDrawer.style.display = 'none';
-        mobileToggleBtn.setAttribute('aria-expanded', 'false');
-        mobileToggleBtn.innerHTML = '&#9776;';
-      });
+      link.addEventListener('click', closeMobileDrawer);
+    });
+
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 991 && mobileDrawer.style.display === 'block') {
+        closeMobileDrawer();
+      }
     });
   }
 
@@ -73,12 +86,21 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
+    var visibleCount = projectsExpanded ? matchingCards.length : Math.min(matchingCards.length, 5);
+    var firstShouldSpan = (visibleCount % 2 === 1);
+
     matchingCards.forEach(function(card, idx) {
+      card.classList.remove('bento-hero');
       if (!projectsExpanded && idx >= 5) {
         card.style.display = 'none';
       } else {
         card.style.display = 'flex';
         card.classList.add('is-revealed');
+        if (idx === 0 && firstShouldSpan) {
+          card.classList.add('bento-hero');
+        } else if (visibleCount > 5 && idx === 5 && visibleCount % 2 === 1) {
+          card.classList.add('bento-hero');
+        }
       }
     });
 
@@ -101,6 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
       hubTabs.forEach(function(t) { t.classList.remove('active'); });
       tab.classList.add('active');
       currentHub = tab.getAttribute('data-hub');
+      projectsExpanded = false;
       applyProjectFilters();
     });
   });
@@ -179,6 +202,13 @@ document.addEventListener('DOMContentLoaded', function() {
       openProjectModal(id, btn);
     });
   });
+
+  var modalInquireBtn = document.getElementById('modalInquireBtn');
+  if (modalInquireBtn && projectModal) {
+    modalInquireBtn.addEventListener('click', function() {
+      closeModal(projectModal, false);
+    });
+  }
 
   if (modalCloseBtn && projectModal) {
     modalCloseBtn.addEventListener('click', function() {
@@ -318,6 +348,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var slideDuration = 5500; // ms
     var slideTimer = null;
     var isPaused = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function updateSlide(index) {
       if (index < 0) index = totalSlides - 1;
@@ -370,19 +401,29 @@ document.addEventListener('DOMContentLoaded', function() {
         timerBar.style.transition = 'none';
         timerBar.style.width = '0%';
         void timerBar.offsetWidth; // trigger reflow
-        if (!isPaused) {
+        if (!isPaused && !reduceMotion) {
           timerBar.style.transition = 'width ' + slideDuration + 'ms linear';
           timerBar.style.width = '100%';
         }
       }
 
       clearTimeout(slideTimer);
-      if (!isPaused) {
+      if (!isPaused && !reduceMotion) {
         slideTimer = setTimeout(function() {
           updateSlide(currentIndex + 1);
         }, slideDuration);
       }
     }
+
+    featuredCarousel.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateSlide(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        updateSlide(currentIndex + 1);
+      }
+    });
 
     if (prevBtn) {
       prevBtn.addEventListener('click', function(e) {
